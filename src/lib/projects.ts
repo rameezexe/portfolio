@@ -68,4 +68,14 @@ export const projects: Project[] = [
     links: [],
     note: "in progress",
   },
+  {
+    index: "05",
+    dir: "./pocketstream",
+    kind: "android · media server",
+    blurb:
+      "A zero-install media server in your pocket. A native Android app runs an embedded HTTP server so any nearby laptop streams your phone's videos and photos straight in the browser — no app, no cable. It ships a redesigned web player, a 6-digit access code and QR pairing, HTTP-range seeking, and inline .mkv/.avi streaming via a bundled FFmpeg that remuxes on the fly.",
+    tech: ["Kotlin", "Jetpack Compose", "NanoHTTPD", "FFmpeg", "Android"],
+    links: [{ label: "download apk", href: "/pocketstream.apk" }],
+    note: "android 9+ · sideload",
+  },
 ];
