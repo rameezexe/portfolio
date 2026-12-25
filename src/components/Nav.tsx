@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { scrollToSection } from "@/lib/lenis";
 
 const items = [
@@ -22,7 +23,8 @@ export default function Nav() {
           <span className="blink ml-0.5" />
         </button>
 
-        <div className="flex items-center gap-4 text-xs sm:gap-6 sm:text-sm">
+        <div className="flex items-center gap-2 text-[10px] sm:gap-6 sm:text-sm">
+          <Link href="/" className="text-term-green">home</Link>
           {items.map((it) => (
             <button
               key={it.id}

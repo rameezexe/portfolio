@@ -20,7 +20,7 @@ export default function ContactForm() {
 
     if (!ENDPOINT) {
       window.location.href = `mailto:shaikhrameez516@gmail.com?subject=${encodeURIComponent(
-        `portfolio · ${name}`
+        `portfolio · ${name}`,
       )}&body=${encodeURIComponent(`${message}\n\n— ${name} (${email})`)}`;
       return;
     }
@@ -29,7 +29,10 @@ export default function ContactForm() {
     try {
       const res = await fetch(ENDPOINT, {
         method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
         body: JSON.stringify({ name, email, message }),
       });
       if (res.ok) {
@@ -50,10 +53,14 @@ export default function ContactForm() {
 
   return (
     <form onSubmit={onSubmit} className="mt-10 space-y-3">
-      <p className="text-xs text-term-dim">// ./message --send</p>
+      <p className="text-xs text-term-dim">
+        {ENDPOINT ? "Project inquiry" : "This opens a draft in your email app."}
+      </p>
       <input
         className={field}
-        placeholder="name"
+        required
+        aria-label="Name"
+        placeholder="Your name"
         value={name}
         onChange={(e) => setName(e.target.value)}
         spellCheck={false}
@@ -61,26 +68,32 @@ export default function ContactForm() {
       <input
         className={field}
         type="email"
-        placeholder="email"
+        required
+        aria-label="Email"
+        placeholder="Your email"
         value={email}
         onChange={(e) => setEmail(e.target.value)}
         spellCheck={false}
       />
       <textarea
         className={`${field} min-h-24 resize-y`}
-        placeholder="message"
+        required
+        aria-label="Project details"
+        placeholder="Tell me about your project"
         value={message}
         onChange={(e) => setMessage(e.target.value)}
       />
-      <div className="flex items-center gap-3">
+      <div aria-live="polite" className="flex items-center gap-3">
         <button
           type="submit"
           disabled={status === "sending"}
           className="rounded border border-term-greendim/50 px-4 py-1.5 text-sm text-term-green transition-colors hover:bg-term-greendim/10 disabled:opacity-50"
         >
-          [ send ]
+          {ENDPOINT ? "Send inquiry" : "Open email draft ↗"}
         </button>
-        {status === "sending" && <span className="text-xs text-term-dim">&gt; sending…</span>}
+        {status === "sending" && (
+          <span className="text-xs text-term-dim">&gt; sending…</span>
+        )}
         {status === "sent" && (
           <span className="text-xs text-term-green">&gt; message sent ✓</span>
         )}

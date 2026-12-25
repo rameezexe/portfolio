@@ -61,7 +61,7 @@ export default function About() {
       </div>
 
       <div className="about-reveal mt-8">
-        <p className="mb-3 text-xs text-term-dim">// stack</p>
+        <p className="mb-3 text-xs text-term-dim">{"// stack"}</p>
         <div className="flex flex-wrap gap-2">
           {stack.map((s) => (
             <span

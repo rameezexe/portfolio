@@ -1,27 +1,25 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono } from "next/font/google";
+import "@fontsource-variable/manrope";
+import "@fontsource-variable/space-grotesk";
 import "./globals.css";
 
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains",
-  subsets: ["latin"],
-  display: "swap",
-});
-
 export const metadata: Metadata = {
-  title: "Rameez Shaikh — developer · security + apps",
+  title: "Rameez Shaikh | Freelance Full-Stack Developer",
   description:
-    "Console-themed portfolio of Rameez Shaikh. Projects: Kitten Buddy, a local RAG codebase assistant, a Wazuh SIEM home lab, and the PPSA TB app.",
+    "Explore websites, online stores and Android apps by Rameez Shaikh. See live projects, browse source code and get in touch about freelance work.",
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
   return (
-    <html lang="en" className={jetbrainsMono.variable}>
-      <body className="crt-overlay antialiased">{children}</body>
+    <html
+      lang="en"
+      style={{ "--font-jetbrains": "Menlo, monospace" } as React.CSSProperties}
+    >
+      <body>{children}</body>
     </html>
   );
 }

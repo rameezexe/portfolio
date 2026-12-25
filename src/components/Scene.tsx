@@ -19,11 +19,13 @@ function Particles({ count = 2600 }) {
   const ref = useRef<THREE.Points>(null!);
 
   const positions = useMemo(() => {
+    let seed = 12345;
+    const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     const arr = new Float32Array(count * 3);
     for (let i = 0; i < count; i++) {
-      arr[i * 3 + 0] = (Math.random() - 0.5) * 20;
-      arr[i * 3 + 1] = (Math.random() - 0.5) * 13;
-      arr[i * 3 + 2] = (Math.random() - 0.5) * 16;
+      arr[i * 3 + 0] = (random() - 0.5) * 20;
+      arr[i * 3 + 1] = (random() - 0.5) * 13;
+      arr[i * 3 + 2] = (random() - 0.5) * 16;
     }
     return arr;
   }, [count]);

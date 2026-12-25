@@ -2,6 +2,9 @@ export type ProjectLink = { label: string; href: string };
 
 export type Project = {
   index: string;
+  name: string;
+  summary: string;
+  action: string;
   dir: string;
   kind: string;
   blurb: string;
@@ -13,6 +16,10 @@ export type Project = {
 export const projects: Project[] = [
   {
     index: "01",
+    name: "Kitten Buddy",
+    summary:
+      "A desktop pet that carries messages between two laptops in real time.",
+    action: "Releases",
     dir: "./kitten-buddy",
     kind: "desktop app · real-time",
     blurb:
@@ -28,11 +35,22 @@ export const projects: Project[] = [
   },
   {
     index: "02",
+    name: "RevCart",
+    summary:
+      "A grocery delivery platform with Razorpay checkout and ten Spring Cloud services.",
+    action: "Source",
     dir: "./revcart",
     kind: "full-stack · microservices",
     blurb:
       "A Blinkit-style grocery delivery platform. Built first as a React + Spring Boot monolith, then re-architected into 10 Spring Cloud microservices — Eureka service discovery, an API gateway, JWT auth, a MySQL database per service, and Razorpay payments.",
-    tech: ["Java 21", "Spring Boot", "Spring Cloud", "React", "MySQL", "Docker"],
+    tech: [
+      "Java 21",
+      "Spring Boot",
+      "Spring Cloud",
+      "React",
+      "MySQL",
+      "Docker",
+    ],
     links: [
       {
         label: "microservices",
@@ -50,6 +68,10 @@ export const projects: Project[] = [
   },
   {
     index: "03",
+    name: "Wazuh lab",
+    summary:
+      "An AWS monitoring lab that collects logs and flags suspicious activity across devices.",
+    action: "Home lab",
     dir: "./wazuh-lab",
     kind: "security · infrastructure",
     blurb:
@@ -60,6 +82,10 @@ export const projects: Project[] = [
   },
   {
     index: "04",
+    name: "Local code assistant",
+    summary:
+      "An offline tool for asking questions about a codebase using Ollama and ChromaDB.",
+    action: "In progress",
     dir: "./rag-assistant",
     kind: "AI · developer tooling",
     blurb:
@@ -70,6 +96,10 @@ export const projects: Project[] = [
   },
   {
     index: "05",
+    name: "PocketStream",
+    summary:
+      "Stream videos from Android to a nearby browser with QR pairing and a six-digit code.",
+    action: "Android APK",
     dir: "./pocketstream",
     kind: "android · media server",
     blurb:
@@ -77,5 +107,58 @@ export const projects: Project[] = [
     tech: ["Kotlin", "Jetpack Compose", "NanoHTTPD", "FFmpeg", "Android"],
     links: [{ label: "download apk", href: "/pocketstream.apk" }],
     note: "android 9+ · sideload",
+  },
+];
+
+export const showcase = [
+  {
+    name: "SR Jewellers",
+    image: "sr.webp",
+    repo: "sr-jewellers",
+    site: "https://sr-jewellers-zeta.vercel.app",
+    kind: "E-commerce",
+    tech: ["Next.js", "Prisma"],
+    blurb:
+      "Customers can browse jewellery by category and check out online. The shop team manages products and orders in a private dashboard.",
+  },
+  {
+    name: "Taal",
+    image: "taal.png",
+    repo: "taal",
+    site: "https://taal.taal-app.workers.dev",
+    kind: "Android app",
+    tech: ["Kotlin", "Jetpack Compose"],
+    blurb:
+      "Runners can keep their phone in a pocket. Taal reads a Bluetooth heart monitor and vibrates when they drift outside their target zone.",
+  },
+  {
+    name: "Shai Beauty Kids",
+    image: "shai.webp",
+    repo: "shaibeautykids",
+    site: "https://shaibeautykids.vercel.app",
+    kind: "Brand website",
+    tech: ["Next.js", "Prisma"],
+    blurb:
+      "A playful skincare site where parents can explore the range, switch between popular and new products, and find where to buy them.",
+  },
+  {
+    name: "My Pehchan",
+    image: "pehchan.webp",
+    repo: "mypehchan",
+    site: "https://mypehchan.vercel.app",
+    kind: "Product catalogue",
+    tech: ["Next.js", "UploadThing"],
+    blurb:
+      "A storefront prototype that groups personalised merchandise by category, from printed clothing to corporate gift sets.",
+  },
+  {
+    name: "MJK",
+    image: "mjk.webp",
+    repo: "mjk-ngo",
+    site: "https://mjk-ngo.vercel.app",
+    kind: "Nonprofit website",
+    tech: ["Next.js", "React"],
+    blurb:
+      "A public home for Maharastra Janavikas Kendra’s tuberculosis care programmes, with educational resources, an activity gallery and contact details.",
   },
 ];

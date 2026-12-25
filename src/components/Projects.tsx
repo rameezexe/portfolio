@@ -82,7 +82,7 @@ export default function Projects() {
                   [ {l.label} ]
                 </a>
               ))}
-              {p.note && <span className="text-xs text-term-dim">// {p.note}</span>}
+              {p.note && <span className="text-xs text-term-dim">{"// "}{p.note}</span>}
             </div>
           </article>
         ))}

@@ -20,15 +20,15 @@ export default function BootSequence() {
   useEffect(() => {
     // Only play once per browser session.
     if (sessionStorage.getItem("booted")) {
-      setSkip(true);
-      return;
+      const frame = requestAnimationFrame(() => setSkip(true));
+      return () => cancelAnimationFrame(frame);
     }
     document.body.style.overflow = "hidden";
 
     let i = 0;
     let t: ReturnType<typeof setTimeout>;
     const next = () => {
-      setLines((prev) => [...prev, LINES[i]]);
+      setLines(LINES.slice(0, i + 1));
       i++;
       if (i < LINES.length) {
         t = setTimeout(next, 210 + Math.random() * 160);

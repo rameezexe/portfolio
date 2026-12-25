@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 520" fill="none">
+<defs>
+ <radialGradient id="halo"><stop stop-color="#00ffad" stop-opacity=".25"/><stop offset="1" stop-color="#00ffad" stop-opacity="0"/></radialGradient>
+ <linearGradient id="top" x2=".8" y2="1"><stop stop-color="#50f6bc" stop-opacity=".75"/><stop offset=".28" stop-color="#126556" stop-opacity=".9"/><stop offset=".65" stop-color="#0b302f" stop-opacity=".98"/><stop offset="1" stop-color="#16c89c" stop-opacity=".78"/></linearGradient>
+ <linearGradient id="edge"><stop stop-color="#baffea"/><stop offset=".06" stop-color="#15997f"/><stop offset=".46" stop-color="#0e5149"/><stop offset=".5" stop-color="#76ffda"/><stop offset=".54" stop-color="#147b62"/><stop offset=".93" stop-color="#15bd8d"/><stop offset="1" stop-color="#c0ffeb"/></linearGradient>
+ <linearGradient id="dark" x2=".5" y2="1"><stop stop-color="#135345"/><stop offset=".5" stop-color="#061b1b"/><stop offset="1" stop-color="#092a28"/></linearGradient>
+ <filter id="blur" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="8"/></filter>
+ <pattern id="grid" width="56" height="32" patternUnits="userSpaceOnUse"><path d="M0 0L56 32M56 0L0 32" stroke="#5dffc4" opacity=".19" stroke-width=".7"/><circle r="1.6" fill="#90ffdd"/></pattern>
+ <radialGradient id="fade"><stop stop-color="white"/><stop offset="1"/></radialGradient>
+ <mask id="mask"><ellipse cx="300" cy="260" rx="300" ry="260" fill="url(#fade)"/></mask>
+ <path id="face" d="M279 72Q300 60 321 72L477 161Q499 174 477 187L321 276Q300 288 279 276L123 187Q101 174 123 161Z"/>
+ <path id="side" d="M112 174V193Q112 200 123 206L279 295Q300 307 321 295L477 206Q488 200 488 193V174L300 276Z" fill="url(#edge)" stroke="#59ffcf"/>
+ <g id="plate"><use href="#side" opacity=".54"/><use href="#face" fill="url(#dark)" stroke="#66ffcf" stroke-width="2"/><use href="#face" fill="url(#grid)" opacity=".6"/><use href="#face" transform="translate(30 17.4) scale(.9)" stroke="#47dfb0" stroke-opacity=".6"/><path d="M133 200l25 14m5 3 6 3m5 3 6 3m248 0 36-20" stroke="#83ffdb" stroke-width="3"/></g>
+ <path id="symbol" d="M-52 -39L-100 0L-52 39M52 -39L100 0L52 39M10 -66L-10 66" stroke="#beffeb" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" transform="matrix(.86 .49 -.86 .49 300 173)"/>
+ <g id="dot"><circle r="8" fill="#12ffab" filter="url(#blur)"/><circle r="3" fill="#79ffcf"/></g>
+</defs>
+<ellipse cx="300" cy="265" rx="300" ry="245" fill="url(#halo)"/>
+<path fill="url(#grid)" mask="url(#mask)" d="M0 0H600V520H0Z"/>
+<g stroke="#32dca5" stroke-opacity=".5"><path d="M37 132L300 282 562 132M35 405L300 254 562 405M300 13V504M112 102V407M488 101V407" stroke-dasharray="4 6"/><path d="M28 258H76L159 305M559 249H518L450 287M222 105L137 57H87M365 445L458 392H540"/></g>
+<use href="#dot" x="87" y="57"/><use href="#dot" x="28" y="258"/><use href="#dot" x="540" y="392"/><use href="#dot" x="559" y="249"/><use href="#dot" x="488" y="128"/><use href="#dot" x="112" y="361"/>
+<use href="#plate" y="156"/>
+<use href="#face" y="143" filter="url(#blur)" stroke="#00f9ac" stroke-width="5"/>
+<use href="#plate" y="78"/>
+<use href="#face" y="67" filter="url(#blur)" stroke="#00ffab" stroke-width="6"/>
+<use href="#side"/><use href="#face" fill="url(#top)" stroke="#9affdf" stroke-width="2"/>
+<use href="#face" transform="translate(12 7) scale(.96)" stroke="#a8ffe2" opacity=".52"/>
+<use href="#symbol" filter="url(#blur)"/><use href="#symbol"/>
+</svg>
