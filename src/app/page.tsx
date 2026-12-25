@@ -18,6 +18,10 @@ const services = [
     "Turn a manual process into a web or Android app, with accounts, live updates and integrations where you need them.",
   ],
 ];
+const additionalProjects = projects.filter(
+  (p) => !showcase.some((card) => p.dir === "./" + card.repo),
+);
+
 function Arrow({ down = false }: { down?: boolean }) {
   return (
     <svg
@@ -47,11 +51,12 @@ function Card({ project: p }: { project: (typeof showcase)[number] }) {
         rel="noopener noreferrer"
       >
         <Image
+          className={p.repo === "kitten-buddy" ? "kitten" : undefined}
           src={`/work/${p.image}`}
           width={680}
           height={425}
           unoptimized
-          alt={p.name + " preview"}
+          alt=""
         />
       </a>
       <div className="copy">
@@ -68,11 +73,22 @@ function Card({ project: p }: { project: (typeof showcase)[number] }) {
             <span key={t}>{t}</span>
           ))}
           <a
-            href={github + "/" + p.repo}
+            href={
+              p.repo === "kitten-buddy"
+                ? github + "/kitten-buddy-releases"
+                : p.repo === "pocketstream"
+                  ? "/pocketstream.apk"
+                  : github + "/" + p.repo
+            }
             target="_blank"
             rel="noopener noreferrer"
           >
-            Code <Arrow />
+            {p.repo === "kitten-buddy"
+              ? "Releases"
+              : p.repo === "pocketstream"
+                ? "APK"
+                : "Code"}{" "}
+            <Arrow />
           </a>
         </div>
       </div>
@@ -148,7 +164,8 @@ export default function Home() {
           <details>
             <summary>
               <span>
-                More projects ({showcase.length - 3 + projects.length})
+                More projects ({showcase.length - 3 + additionalProjects.length}
+                )
               </span>
               <span>Show fewer projects</span>
             </summary>
@@ -157,7 +174,7 @@ export default function Home() {
                 <Card key={p.repo} project={p} />
               ))}
             </div>
-            {projects.map((p) => (
+            {additionalProjects.map((p) => (
               <article key={p.dir} className="extra">
                 <h3>{p.name}</h3>
                 <p>{p.summary}</p>

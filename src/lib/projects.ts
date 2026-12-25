@@ -18,7 +18,7 @@ export const projects: Project[] = [
     index: "01",
     name: "Kitten Buddy",
     summary:
-      "A desktop pet that carries messages between two laptops in real time.",
+      "Pair two laptops with a private code and send a little kitten across your partner’s screen with hearts, cuddles and messages.",
     action: "Releases",
     dir: "./kitten-buddy",
     kind: "desktop app · real-time",
@@ -27,11 +27,14 @@ export const projects: Project[] = [
     tech: ["Electron", "Node.js", "WebSocket", "AWS EC2", "Caddy / TLS"],
     links: [
       {
+        label: "source",
+        href: "https://github.com/rameezexe/kitten-buddy",
+      },
+      {
         label: "download",
         href: "https://github.com/rameezexe/kitten-buddy-releases",
       },
     ],
-    note: "source private",
   },
   {
     index: "02",
@@ -98,19 +101,65 @@ export const projects: Project[] = [
     index: "05",
     name: "PocketStream",
     summary:
-      "Stream videos from Android to a nearby browser with QR pairing and a six-digit code.",
+      "Scan a QR code or enter a six-digit code to stream photos and videos from an Android phone to a computer’s browser.",
     action: "Android APK",
     dir: "./pocketstream",
     kind: "android · media server",
     blurb:
       "A zero-install media server in your pocket. A native Android app runs an embedded HTTP server so any nearby laptop streams your phone's videos and photos straight in the browser — no app, no cable. It ships a redesigned web player, a 6-digit access code and QR pairing, HTTP-range seeking, and inline .mkv/.avi streaming via a bundled FFmpeg that remuxes on the fly.",
     tech: ["Kotlin", "Jetpack Compose", "NanoHTTPD", "FFmpeg", "Android"],
-    links: [{ label: "download apk", href: "/pocketstream.apk" }],
+    links: [
+      { label: "source", href: "https://github.com/rameezexe/pocketstream" },
+      { label: "download apk", href: "/pocketstream.apk" },
+    ],
     note: "android 9+ · sideload",
   },
-];
 
+  {
+    index: "06",
+    name: "MJK Rebuild",
+    dir: "./mjk-rebuild",
+    kind: "healthcare · logistics",
+    summary: "Track sample collection, handoffs and delivery.",
+    action: "Source",
+    blurb:
+      "A Flutter app lets couriers scan QR labels as samples move from collection to the lab. Coordinators can follow each handoff in a web dashboard.",
+    tech: ["Flutter", "Next.js"],
+    links: [
+      { label: "source", href: "https://github.com/rameezexe/mjk-rebuild" },
+    ],
+  },
+];
+function featuredApp(
+  repo: string,
+  image: string,
+  kind: string,
+  tech: string[],
+) {
+  const project = projects.find((p) => p.dir === "./" + repo)!;
+  return {
+    name: project.name,
+    repo,
+    image,
+    kind,
+    tech,
+    site: project.links[0].href,
+    blurb: repo === "mjk-rebuild" ? project.blurb : project.summary,
+  };
+}
 export const showcase = [
+  featuredApp("mjk-rebuild", "mjk.svg", "Healthcare logistics", [
+    "Flutter",
+    "Next.js",
+  ]),
+  featuredApp("pocketstream", "pocketstream.svg", "Android media server", [
+    "Kotlin",
+    "FFmpeg",
+  ]),
+  featuredApp("kitten-buddy", "kitten.png", "Desktop app", [
+    "Electron",
+    "WebSocket",
+  ]),
   {
     name: "SR Jewellers",
     image: "sr.webp",
@@ -130,35 +179,5 @@ export const showcase = [
     tech: ["Kotlin", "Jetpack Compose"],
     blurb:
       "Runners can keep their phone in a pocket. Taal reads a Bluetooth heart monitor and vibrates when they drift outside their target zone.",
-  },
-  {
-    name: "Shai Beauty Kids",
-    image: "shai.webp",
-    repo: "shaibeautykids",
-    site: "https://shaibeautykids.vercel.app",
-    kind: "Brand website",
-    tech: ["Next.js", "Prisma"],
-    blurb:
-      "A playful skincare site where parents can explore the range, switch between popular and new products, and find where to buy them.",
-  },
-  {
-    name: "My Pehchan",
-    image: "pehchan.webp",
-    repo: "mypehchan",
-    site: "https://mypehchan.vercel.app",
-    kind: "Product catalogue",
-    tech: ["Next.js", "UploadThing"],
-    blurb:
-      "A storefront prototype that groups personalised merchandise by category, from printed clothing to corporate gift sets.",
-  },
-  {
-    name: "MJK",
-    image: "mjk.webp",
-    repo: "mjk-ngo",
-    site: "https://mjk-ngo.vercel.app",
-    kind: "Nonprofit website",
-    tech: ["Next.js", "React"],
-    blurb:
-      "A public home for Maharastra Janavikas Kendra’s tuberculosis care programmes, with educational resources, an activity gallery and contact details.",
   },
 ];

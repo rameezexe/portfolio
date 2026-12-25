@@ -427,3 +427,13 @@
     scroll-behavior: smooth;
   }
 }
+.portfolio .cover:has(.kitten) {
+  background: radial-gradient(ellipse at top, #ffe9f4, #ddbaff);
+  justify-content: center;
+}
+.portfolio .cover .kitten {
+  width: 64%;
+  height: 78%;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 10px #6c399933);
+}
